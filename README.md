@@ -41,7 +41,11 @@ class HelloWorld extends Component {
 - [Codelabs](./docs/docs/start-code-lab.md)
 - [API Reference](./docs/api/api-quick-reference.md)
 - [Frequently Asked Questions](./docs/docs/faq.md)
+- [Troubleshooting](./docs/docs/help-troubleshooting.md)
 - [Component Library](https://github.com/Snapchat/Valdi_Widgets)
+
+> [!TIP]
+> **Git LFS Issues?** If you encounter errors downloading large files during `git clone`, see our [Git LFS troubleshooting guide](./docs/docs/help-troubleshooting.md#git-lfs-download-errors) for instructions on building binaries from source.
 
 ## Why Choose Valdi?
 

@@ -20,6 +20,9 @@ Before you begin, ensure you have the necessary system dependencies installed:
 git clone git@github.com:Snapchat/Valdi.git
 ```
 
+> [!WARNING]
+> **Git LFS Bandwidth Issues:** If you encounter errors downloading large files (Git LFS bandwidth exceeded), clone with `GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:Snapchat/Valdi.git` and then build the compiler from source. See the [Git LFS troubleshooting guide](./docs/help-troubleshooting.md#git-lfs-download-errors) for detailed instructions.
+
 ### 2. Install Valdi CLI
 
 Navigate to the CLI directory and install the command-line tools:

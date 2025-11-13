@@ -116,6 +116,76 @@ If you find that `watchman` is observing too many directories or directories tha
 
 Try restarting the hotreloader after the watch list have been cleared. The hotreloader will re-add the watch list to the `valdi_modules` directory automatically.
 
+### Git LFS Download Errors
+
+If you encounter errors when cloning the repository related to Git LFS bandwidth limits:
+
+```
+Error downloading object: bin/compiler/linux/valdi_compiler (b0b6553): Smudge error: 
+Error downloading bin/compiler/linux/valdi_compiler (b0b6553707b00a32153839990d51fe140831914a2dc51a80b31b77b61af1e2be): 
+batch response: This repository exceeded its LFS budget. The account responsible for the budget should increase it to restore access.
+```
+
+This happens when GitHub's LFS bandwidth quota is exceeded. You have two options:
+
+#### Option 1: Clone Without LFS Files (Recommended)
+
+Clone the repository while skipping LFS files, then build the binaries from source:
+
+```sh
+# Clone without downloading LFS files
+GIT_LFS_SKIP_SMUDGE=1 git clone git@github.com:Snapchat/Valdi.git
+cd Valdi
+
+# Build the compiler from source
+bazel build //compiler/compiler:valdi-compiler
+
+# Copy the built compiler to the correct location
+# For macOS:
+mkdir -p bin/compiler/macos
+cp bazel-bin/compiler/compiler/valdi-compiler bin/compiler/macos/valdi_compiler
+
+# For Linux:
+mkdir -p bin/compiler/linux
+cp bazel-bin/compiler/compiler/valdi-compiler bin/compiler/linux/valdi_compiler
+```
+
+Alternatively, use the provided helper script:
+
+```sh
+# After cloning with GIT_LFS_SKIP_SMUDGE=1
+./scripts/build_binaries.sh
+```
+
+#### Option 2: Skip LFS for Existing Clone
+
+If you've already cloned the repository and are experiencing LFS errors:
+
+```sh
+# Skip LFS smudge filter to prevent download attempts
+git lfs install --skip-smudge
+
+# Pull latest changes without LFS files
+git pull
+
+# Build binaries from source (see Option 1 above)
+bazel build //compiler/compiler:valdi-compiler
+```
+
+#### Verifying the Build
+
+After building the compiler, verify it works:
+
+```sh
+# Check the binary exists and is executable
+ls -lh bin/compiler/*/valdi_compiler
+
+# The file should be ~64MB, not a small text file
+# If it's only a few bytes, it's still an LFS pointer file
+```
+
+**Note:** Building from source requires Swift toolchain to be installed. Follow the setup instructions in [macOS Setup](../setup/macos_setup.md) or [Linux Setup](../setup/linux_setup.md) first.
+
 ## Valdi tooling development issues
 
 ### Trying to debug Compiler in Xcode but getting `debugserver is x86_64 binary running in translation`
